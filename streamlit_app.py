@@ -2,6 +2,8 @@ import math
 import requests
 import streamlit as st
 import pandas as pd
+import urllib3
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 st.set_page_config(page_title="Калькулятор позиции", layout="centered")
 st.title("Калькулятор позиции", anchor=False)
@@ -27,7 +29,7 @@ def load_stocks():
         "&securities.columns=SECID,SHORTNAME,LOTSIZE"
     )
     try:
-        r = requests.get(url, timeout=15)
+        r = requests.get(url, timeout=15, verify=False)
         block = r.json().get("securities", {})
         cols = block.get("columns", [])
         data = block.get("data", [])
