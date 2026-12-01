@@ -46,6 +46,13 @@ def load_stocks():
 
 @st.cache_data(ttl=600)
 def load_futures():
+    url = "..."
+    try:
+        r = requests.get(url, timeout=15, verify=False)
+        data = r.json()
+        st.write("DEBUG securities block:", data.get("securities", {}).keys())  # временно
+        block = data.get("securities", {})
+        
     url = (
         "https://iss.moex.com/iss/engines/futures/markets/forts/boards/RFUD/"
         "securities.json?iss.meta=off&iss.only=securities"
