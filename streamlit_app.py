@@ -29,7 +29,8 @@ def load_stocks():
         "&securities.columns=SECID,SHORTNAME,LOTSIZE"
     )
     try:
-        r = requests.get(url, timeout=15, verify=False)
+        headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+        r = requests.get(url, timeout=15, verify=False, headers=headers)
         block = r.json().get("securities", {})
         cols = block.get("columns", [])
         data = block.get("data", [])
@@ -45,21 +46,15 @@ def load_stocks():
         return []
 
 @st.cache_data(ttl=600)
-def load_futures():
-    url = "..."
-    try:
-        r = requests.get(url, timeout=15, verify=False)
-        data = r.json()
-        st.write("DEBUG securities block:", data.get("securities", {}).keys())  # временно
-        block = data.get("securities", {})
-        
+def load_futures():    
     url = (
         "https://iss.moex.com/iss/engines/futures/markets/forts/boards/RFUD/"
         "securities.json?iss.meta=off&iss.only=securities"
         "&securities.columns=SECID,SHORTNAME,STEPPRICE"
     )
     try:
-        r = requests.get(url, timeout=15)
+        headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+        r = requests.get(url, timeout=15, verify=False, headers=headers)
         block = r.json().get("securities", {})
         cols = block.get("columns", [])
         data = block.get("data", [])
